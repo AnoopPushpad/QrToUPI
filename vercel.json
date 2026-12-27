@@ -1,6 +1,28 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/assets/favicon.ico"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/assets/favicon.svg"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/assets/apple-touch-icon.png"
+    },
+    {
+      "source": "/og-image.png",
+      "destination": "/assets/og-image.png"
+    },
+    {
+      "source": "/upico/:file*",
+      "destination": "/assets/:file*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -32,7 +54,7 @@
       ]
     },
     {
-      "source": "/upico/(.*)",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "qr-to-upi-v2";
+const CACHE_NAME = "qr-to-upi-v3";
 
 const STATIC_ASSETS = [
   "/",
@@ -10,14 +10,13 @@ const STATIC_ASSETS = [
   "/app.js",
   "/vendor/jsQR.min.js",
   "/site.webmanifest",
-  "/favicon.svg",
-  "/apple-touch-icon.png",
-  "/upico/favicon.ico",
-  "/upico/favicon-16x16.png",
-  "/upico/favicon-32x32.png",
-  "/upico/apple-touch-icon.png",
-  "/upico/android-chrome-192x192.png",
-  "/upico/android-chrome-512x512.png"
+  "/assets/favicon.svg",
+  "/assets/favicon.ico",
+  "/assets/favicon-16x16.png",
+  "/assets/favicon-32x32.png",
+  "/assets/apple-touch-icon.png",
+  "/assets/android-chrome-192x192.png",
+  "/assets/android-chrome-512x512.png"
 ];
 
 self.addEventListener("install", event => {

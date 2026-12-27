@@ -49,7 +49,7 @@
 
   let extractedValue = "";
   let extractedName = "";
-  let extractedUpi = { pa: "", am: "", cu: "INR" };
+  let extractedUpi = { pa: "", am: "", cu: "INR", tn: "" };
   let imageURL = null;
   let activeImage = null;
   let copyTimer = null;
@@ -116,7 +116,7 @@
       button.dataset.shareScope === "result" || Boolean(button.closest("#results"));
 
     if (isResultShare && extractedUpi.pa) {
-      const parts = ["UPI ID: " + extractedUpi.pa];
+      const lines = ["*UPI ID:* `" + extractedUpi.pa + "`"];
       if (extractedUpi.am) {
         const currency = (extractedUpi.cu || "INR").toUpperCase();
         const numeric = Number(extractedUpi.am);
@@ -127,13 +127,17 @@
           currency === "INR"
             ? "₹" + displayNum + " INR"
             : displayNum + " " + currency;
-        parts.push("Amount: " + amountText);
+        lines.push("Amount: " + amountText);
       }
-      parts.push("Check the bank name before paying.");
+      if (extractedUpi.tn) {
+        lines.push("Note: " + extractedUpi.tn);
+      }
+      lines.push("Verify the bank name in your app before paying.");
+      lines.push("Tool : qrtoupi.vercel.app");
 
       return {
         title: DEFAULT_SHARE_TITLE,
-        text: parts.join(" | "),
+        text: lines.join("\n"),
         url: DEFAULT_SHARE_URL,
         isResult: true
       };
@@ -152,18 +156,19 @@
 
     if (typeof navigator.share === "function") {
       try {
-        await navigator.share({
-          title: payload.title,
-          text: payload.text,
-          url: payload.url
-        });
+        const shareData = payload.isResult
+          ? { title: payload.title, text: payload.text }
+          : { title: payload.title, text: payload.text, url: payload.url };
+        await navigator.share(shareData);
         return;
       } catch (err) {
         if (err && err.name === "AbortError") return;
       }
     }
 
-    const fallbackText = payload.text + " " + payload.url;
+    const fallbackText = payload.isResult
+      ? payload.text
+      : payload.text + "\n" + payload.url;
     const copied = await copyTextWithFallback(fallbackText);
     if (copied) {
       const okMessage = "Share text copied. Paste it anywhere.";
@@ -172,7 +177,7 @@
         showMessage(okMessage, "success");
       }
     } else {
-      const failMessage = "Could not copy automatically. Copy and share this text: " + fallbackText;
+      const failMessage = "Could not copy automatically. Copy and share this text:\n" + fallbackText;
       showToast("Could not copy automatically. Copy the text shown.");
       if (message) {
         showMessage(failMessage, "error");
@@ -366,7 +371,7 @@
     }
     extractedValue = "";
     extractedName = "";
-    extractedUpi = { pa: "", am: "", cu: "INR" };
+    extractedUpi = { pa: "", am: "", cu: "INR", tn: "" };
     clearTimeout(copyTimer);
     copyLabel.textContent = "Copy UPI ID";
     copyButton.setAttribute("aria-label", "Copy UPI ID (Shortcut: C)");
@@ -521,7 +526,7 @@
   function showRawFallback(rawData, reasonText) {
     extractedValue = rawData;
     extractedName = "Non-UPI QR";
-    extractedUpi = { pa: "", am: "", cu: "INR" };
+    extractedUpi = { pa: "", am: "", cu: "INR", tn: "" };
 
     resultsHeading.textContent = "What we found";
     statusBadge.textContent = "TEXT ONLY";
@@ -606,7 +611,8 @@
     extractedUpi = {
       pa: parsed.pa,
       am: parsed.am,
-      cu: parsed.cu || "INR"
+      cu: parsed.cu || "INR",
+      tn: parsed.tn
     };
 
     const resultShareBtn = results.querySelector(".js-share-btn");

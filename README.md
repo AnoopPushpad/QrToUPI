@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://qrtoupi.vercel.app/upico/android-chrome-192x192.png" alt="QR to UPI logo" width="76" height="76" />
+<img src="https://qrtoupi.vercel.app/assets/android-chrome-192x192.png" alt="QR to UPI logo" width="76" height="76" />
 
 # QR to UPI
 
