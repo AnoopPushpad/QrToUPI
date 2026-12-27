@@ -861,11 +861,31 @@ kbd {
   flex-shrink: 0;
 }
 
+.footer-nav a,
+.footer-nav a:visited,
 .footer-nav a:hover,
+.footer-nav a:active,
+.footer-nav a:focus-visible,
+.footer-nav a[aria-current="page"] {
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--primary-dark);
+  background: #efe7fb;
+  border-radius: 6px;
+  box-shadow: 0 0 0 4px #efe7fb;
+}
+
 .footer-nav a[aria-current="page"] {
   color: var(--primary-dark);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font-weight: 700;
+}
+
+.footer-nav a:focus-visible {
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
 .more-link-row {
@@ -927,21 +947,38 @@ kbd {
   height: 20px;
 }
 
-.back-link {
+.back-link,
+.back-link:visited,
+.article a.back-link,
+.article a.back-link:visited {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 13px;
   border-radius: 10px;
-  background: var(--soft-purple);
-  color: var(--primary-dark);
+  background: #f2eaff;
+  color: #51169b;
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.16s ease;
 }
 
-.back-link:hover {
-  background: var(--soft-purple-hover);
+.back-link:hover,
+.back-link:active,
+.article a.back-link:hover,
+.article a.back-link:active {
+  background: #e8dcff;
+  color: #51169b;
+  text-decoration: none;
+}
+
+.back-link:focus-visible,
+.article a.back-link:focus-visible {
+  color: #51169b;
+  text-decoration: none;
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .page-card {
@@ -1012,7 +1049,7 @@ kbd {
   margin-bottom: 6px;
 }
 
-.article a {
+.article a:not(.cta-primary):not(.back-link) {
   color: var(--primary-dark);
   font-weight: 600;
   text-decoration: underline;
@@ -1045,7 +1082,10 @@ kbd {
   border-top: 1px solid var(--border);
 }
 
-.cta-primary {
+.cta-primary,
+.cta-primary:visited,
+.article a.cta-primary,
+.article a.cta-primary:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1056,10 +1096,25 @@ kbd {
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.16s ease;
 }
 
-.cta-primary:hover {
+.cta-primary:hover,
+.cta-primary:active,
+.article a.cta-primary:hover,
+.article a.cta-primary:active {
   background: var(--primary-dark);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.cta-primary:focus-visible,
+.article a.cta-primary:focus-visible {
+  background: var(--primary-dark);
+  color: #ffffff;
+  text-decoration: none;
+  outline: 2.5px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .faq-page-list {
