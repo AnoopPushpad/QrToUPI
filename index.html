@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta Tags -->
+  <title>QR to UPI - Copy UPI ID from Any QR Screenshot</title>
+  <meta name="title" content="QR to UPI - Copy UPI ID from Any QR Screenshot">
+  <meta name="description"
+    content="Drop or paste a QR screenshot to copy the UPI ID for PhonePe, Google Pay, or Paytm. Runs on your device with nothing uploaded.">
+  <meta name="keywords"
+    content="QR to UPI, UPI ID from QR screenshot, UPI 2000 gallery limit, PhonePe, Google Pay, Paytm, copy UPI ID">
+  <meta name="author" content="QR to UPI">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://qrtoupi.vercel.app/">
+
+  <!-- Theme & PWA / Icons -->
+  <meta name="theme-color" content="#6525b5">
+  <meta name="application-name" content="QR to UPI">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="QR to UPI">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <!-- Favicons (SVG + root + ./upico/ assets supported) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="./upico/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="./upico/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./upico/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./upico/android-chrome-192x192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./upico/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QR to UPI">
+  <meta property="og:url" content="https://qrtoupi.vercel.app/">
+  <meta property="og:title" content="QR to UPI - Copy UPI ID from Any QR Screenshot">
+  <meta property="og:description"
+    content="Copy a UPI ID from any QR screenshot in seconds, without uploading your image or hitting the ₹2,000 gallery limit.">
+  <meta property="og:image" content="https://qrtoupi.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QR to UPI - Read UPI ID from Any QR Code">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://qrtoupi.vercel.app/">
+  <meta name="twitter:title" content="QR to UPI - Copy UPI ID from Any QR Screenshot">
+  <meta name="twitter:description"
+    content="Copy a UPI ID from any QR screenshot in seconds, without uploading your image or hitting the ₹2,000 gallery limit.">
+  <meta name="twitter:image" content="https://qrtoupi.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="QR to UPI - Read UPI ID from Any QR Code">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "QR to UPI",
+    "alternateName": "QRtoUPI",
+    "url": "https://qrtoupi.vercel.app/",
+    "description": "Free browser tool that reads a UPI ID from any QR screenshot on your device, with nothing uploaded, so you can pay in PhonePe, Google Pay, or Paytm without hitting the ₹2,000 gallery limit.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Modern web browser with JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "featureList": [
+      "Your image stays on your device and nothing is uploaded",
+      "Upload, drag and drop, or paste a QR screenshot with Ctrl+V",
+      "Reads cropped, large, sideways, and upside-down screenshots",
+      "Shows UPI ID, name in QR, suggested amount, note, and full QR text",
+      "One-click copy with the C key and simple Share button"
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/jsQR.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to QR reader</a>
+
+  <!-- Reusable SVG symbols -->
+  <svg aria-hidden="true" class="svg-sprite">
+    <symbol id="icon-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <path d="M14 14h3v3h-3zM20 14v2M14 20h2M20 19v2" />
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+      <path d="M12 9v4M12 17h.01" />
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+    </symbol>
+  </svg>
+
+  <main class="container" id="main-content">
+
+    <header class="header">
+      <div class="logo" aria-hidden="true">
+        <svg>
+          <use href="#icon-qr" />
+        </svg>
+      </div>
+      <h1>QR to UPI</h1>
+      <p>Drop or paste a QR screenshot to copy the UPI ID for PhonePe, Google Pay, or Paytm.</p>
+    </header>
+
+    <section class="card" aria-labelledby="extractor-heading">
+
+      <div class="section-heading">
+        <div class="heading-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M12 16V4m-5 5 5-5 5 5" />
+            <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="extractor-heading">Upload QR code</h2>
+          <p>Pick, drop, or paste (Ctrl+V) a screenshot with a UPI QR</p>
+        </div>
+      </div>
+
+      <div class="upload-area" id="uploadArea" tabindex="0" role="button"
+        aria-label="Upload or drop a QR image, or press Enter to choose a file">
+        <div class="upload-icon" aria-hidden="true">
+          <svg>
+            <use href="#icon-qr" />
+          </svg>
+        </div>
+        <span class="upload-title">Drop or paste (Ctrl+V) your QR image here</span>
+        <span class="upload-subtitle">or choose an image from your device</span>
+        <div class="upload-actions">
+          <button class="browse-button" id="browseButton" type="button">
+            Browse image
+          </button>
+          <button class="secondary-action" id="pasteImageButton" type="button">
+            Paste image
+          </button>
+        </div>
+      </div>
+
+      <input type="file" accept="image/*" id="qrInput" aria-label="Choose QR image file">
+
+      <div class="file-info" id="fileInfo" aria-live="polite">
+        <span aria-hidden="true">▧</span>
+        <span class="file-name" id="fileName"></span>
+        <span class="file-size" id="fileSize"></span>
+        <button class="clear-file-btn" id="clearFileButton" type="button" aria-label="Remove image and start over">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="message" id="message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <canvas id="canvas" aria-hidden="true"></canvas>
+
+      <div class="results" id="results" tabindex="-1" aria-label="QR details">
+
+        <div class="result-top">
+          <h2 id="resultsHeading">QR details</h2>
+          <span class="status-badge" id="statusBadge">✓ QR READ</span>
+        </div>
+
+        <div class="payee-card">
+          <div class="payee-row">
+            <div class="avatar" id="avatar" aria-hidden="true">U</div>
+            <div class="payee-main">
+              <div class="field-label" id="nameFieldLabel">Name in QR</div>
+              <div class="payee-name" id="nameText"></div>
+            </div>
+          </div>
+
+          <div class="upi-row">
+            <div class="upi-details">
+              <div class="field-label" id="extractedFieldLabel">UPI ID</div>
+              <div class="upi-value" id="upiText"></div>
+            </div>
+
+            <button class="copy-button" id="copyButton" type="button" title="Copy UPI ID (Shortcut: C)"
+              aria-label="Copy UPI ID (Shortcut: C)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="8" y="8" width="12" height="12" rx="2" />
+                <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+              </svg>
+              <span id="copyLabel">Copy UPI ID</span>
+            </button>
+          </div>
+
+          <p class="bank-name-note" id="payeeWarning">Confirm the bank name in your payment app.</p>
+
+          <details class="verify-details" id="verifyDetails">
+            <summary>How to verify</summary>
+            <p>
+              Endings like <code>@ybl</code>, <code>@okaxis</code>, or <code>@paytm</code> only show the app or bank partner, not who owns the account. Before paying, always match the bank name shown inside your payment app with the person or shop you want to pay.
+            </p>
+          </details>
+
+          <dl class="extra-meta" id="extraMeta"></dl>
+
+          <details class="raw-details" id="rawDetails" hidden>
+            <summary>Show full QR text</summary>
+            <div class="raw-qr-box" id="rawQrBox"></div>
+          </details>
+        </div>
+
+        <h3 class="pay-heading">Open a payment app</h3>
+
+        <div class="payment-list">
+          <button class="pay-button" id="phonepeButton" type="button">
+            <span class="app-logo phonepe-logo" aria-hidden="true">पे</span>
+            <span class="pay-copy">
+              <span class="pay-name">PhonePe</span>
+              <span class="pay-description">Open PhonePe and paste the UPI ID</span>
+            </span>
+            <span class="pay-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="pay-button" id="gpayButton" type="button">
+            <span class="app-logo gpay-logo" aria-hidden="true">G</span>
+            <span class="pay-copy">
+              <span class="pay-name">Google Pay</span>
+              <span class="pay-description">Open Google Pay and paste the UPI ID</span>
+            </span>
+            <span class="pay-arrow" aria-hidden="true">›</span>
+          </button>
+
+          <button class="pay-button" id="paytmButton" type="button">
+            <span class="app-logo paytm-logo" aria-hidden="true">P</span>
+            <span class="pay-copy">
+              <span class="pay-name">Paytm</span>
+              <span class="pay-description">Open Paytm and paste the UPI ID</span>
+            </span>
+            <span class="pay-arrow" aria-hidden="true">›</span>
+          </button>
+        </div>
+
+        <div class="result-actions">
+          <button class="reset-button" id="resetButton" type="button">
+            ↻ Scan another QR code
+          </button>
+          <button class="share-button js-share-btn" type="button" data-share-scope="result" data-share-title="QR to UPI"
+            data-share-text="Copy a UPI ID from any QR screenshot in seconds, without uploading your image or hitting the ₹2,000 gallery limit."
+            data-share-url="https://qrtoupi.vercel.app/" aria-label="Share QR to UPI tool link">
+            <svg aria-hidden="true">
+              <use href="#icon-share" />
+            </svg>
+            <span>Share</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="security-note">
+        <svg aria-hidden="true">
+          <use href="#icon-shield" />
+        </svg>
+        <span>
+          Your image stays on your device. Nothing is uploaded. Always check the bank name and amount before paying.
+        </span>
+      </div>
+
+    </section>
+
+    <section class="info-section" aria-label="How to use and FAQ">
+      <details class="info-accordion">
+        <summary>How to use &amp; why this helps (₹2,000 gallery limit)</summary>
+        <div class="info-body">
+          <p>
+            Most UPI apps stop gallery QR payments above <strong>₹2,000</strong> to help prevent scams. Copying the UPI
+            ID lets you paste it directly into your payment app, so you can pay safely without relying on gallery scan.
+          </p>
+          <ol class="steps-list">
+            <li>Pick, drop, or paste (<kbd>Ctrl+V</kbd> / <kbd>Cmd+V</kbd>) your QR screenshot above.</li>
+            <li>Tap <strong>Copy UPI ID</strong> (or press <kbd>C</kbd>).</li>
+            <li>Open PhonePe, Google Pay, or Paytm, paste the ID, check the <strong>bank name</strong>, and pay as
+              usual.</li>
+          </ol>
+          <p class="more-link-row"><a href="/upi-2000-gallery-limit">Read more about the ₹2,000 gallery limit</a> or <a
+              href="/how-to-use">see the full guide</a>.</p>
+        </div>
+      </details>
+
+      <details class="info-accordion">
+        <summary>Frequently asked questions</summary>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Is my QR screenshot uploaded anywhere?</summary>
+            <p>No. Your image stays on your device and is read right inside your browser. Nothing is uploaded or saved.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Why might the name in the QR be wrong?</summary>
+            <p>Anyone making a QR code can type any name into it. Only trust the bank name shown inside your payment app
+              before you enter your PIN.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if my screenshot is blurry or sideways?</summary>
+            <p>Very large images are resized automatically, and the tool tries cropped and rotated views to find the QR.
+              If it still misses, crop closer to the square or use a clearer image.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do the app buttons send any money?</summary>
+            <p>No. Opening an app does not start or finish a payment. It simply opens the app so you can paste the UPI
+              ID yourself.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What if the QR is not a UPI code?</summary>
+            <p>If it holds a website link or plain text instead, we show the raw QR text safely so you can read or copy
+              it yourself.</p>
+          </details>
+          <p class="more-link-row"><a href="/faq">See all questions</a></p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-actions">
+        <button class="share-link-btn js-share-btn" type="button" data-share-title="QR to UPI"
+          data-share-text="Copy a UPI ID from any QR screenshot in seconds, without uploading your image or hitting the ₹2,000 gallery limit."
+          data-share-url="https://qrtoupi.vercel.app/" aria-label="Share QR to UPI tool link">
+          <svg aria-hidden="true">
+            <use href="#icon-share" />
+          </svg>
+          <span>Share this tool</span>
+        </button>
+        <a class="github-star-btn" href="https://github.com/AnoopPushpad/QrToUPI" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span>Star on GitHub</span>
+        </a>
+      </div>
+      <nav class="footer-nav" aria-label="Site links">
+        <a href="/how-to-use">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+          </svg>
+          <span>How to Use</span>
+        </a>
+        <a href="/upi-2000-gallery-limit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span>₹2,000 Limit Guide</span>
+        </a>
+        <a href="/faq">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>FAQ</span>
+        </a>
+        <a href="/about">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+          <span>About</span>
+        </a>
+        <a href="/privacy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span>Privacy</span>
+        </a>
+        <a href="/terms">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+            <line x1="10" y1="9" x2="8" y2="9" />
+          </svg>
+          <span>Terms</span>
+        </a>
+      </nav>
+      <p class="footer-disclaimer">
+        <strong>QR to UPI</strong><br>
+        Independent tool. Not connected to PhonePe, Google Pay, Paytm, or any bank.<br>
+        Opening an app does not start or finish a payment.
+      </p>
+    </footer>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toastText"></span>
+    <button class="toast-close" id="toastClose" type="button" aria-label="Close message">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+</body>
+
+</html>
