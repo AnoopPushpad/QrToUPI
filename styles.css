@@ -654,17 +654,21 @@ kbd {
 .app-logo {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border-radius: 11px;
   font-size: 19px;
   font-weight: 800;
 }
 
+.app-logo svg {
+  display: block;
+}
+
 .phonepe-logo { color: #ffffff; background: #5f259f; }
-.gpay-logo { color: #1a56db; background: #f0f5ff; }
-.paytm-logo { color: #0077a8; background: #eafaff; }
+.gpay-logo { background: #f1f5fb; border: 1px solid #e2eaf6; }
+.paytm-logo { background: #e8f7fc; border: 1px solid #ccecf8; }
 
 .pay-copy {
   flex: 1;

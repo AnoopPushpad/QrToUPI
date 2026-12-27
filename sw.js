@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "qr-to-upi-v1";
+const CACHE_NAME = "qr-to-upi-v2";
 
 const STATIC_ASSETS = [
   "/",
