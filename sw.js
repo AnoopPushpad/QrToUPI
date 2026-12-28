@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "qr-to-upi-v3";
+const CACHE_NAME = "qr-to-upi-v4";
 
 const STATIC_ASSETS = [
   "/",
@@ -14,6 +14,7 @@ const STATIC_ASSETS = [
   "/assets/favicon.ico",
   "/assets/favicon-16x16.png",
   "/assets/favicon-32x32.png",
+  "/assets/favicon-48x48.png",
   "/assets/apple-touch-icon.png",
   "/assets/android-chrome-192x192.png",
   "/assets/android-chrome-512x512.png"

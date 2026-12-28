@@ -24,13 +24,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Favicons & Icons (consolidated in ./assets/) -->
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="icon" href="./assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="./assets/android-chrome-192x192.png">
-  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <!-- Favicons & Icons (consolidated in /assets/) -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/android-chrome-192x192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -58,25 +59,35 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "QR to UPI",
-    "alternateName": "QRtoUPI",
-    "url": "https://qrtoupi.vercel.app/",
-    "description": "Free browser tool that reads a UPI ID from any QR screenshot on your device, with nothing uploaded, so you can pay in PhonePe, Google Pay, or Paytm without hitting the ₹2,000 gallery limit.",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Any",
-    "browserRequirements": "Modern web browser with JavaScript",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "featureList": [
-      "Your image stays on your device and nothing is uploaded",
-      "Upload, drag and drop, or paste a QR screenshot with Ctrl+V",
-      "Reads cropped, large, sideways, and upside-down screenshots",
-      "Shows UPI ID, name in QR, suggested amount, note, and full QR text",
-      "One-click copy with the C key and simple Share button"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "QR to UPI",
+        "alternateName": "QRtoUPI",
+        "url": "https://qrtoupi.vercel.app/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "QR to UPI",
+        "alternateName": "QRtoUPI",
+        "url": "https://qrtoupi.vercel.app/",
+        "description": "Free browser tool that reads a UPI ID from any QR screenshot on your device, with nothing uploaded, so you can pay in PhonePe, Google Pay, or Paytm without hitting the ₹2,000 gallery limit.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Modern web browser with JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "Your image stays on your device and nothing is uploaded",
+          "Upload, drag and drop, or paste a QR screenshot with Ctrl+V",
+          "Reads cropped, large, sideways, and upside-down screenshots",
+          "Shows UPI ID, name in QR, suggested amount, note, and full QR text",
+          "One-click copy with the C key and simple Share button"
+        ]
+      }
     ]
   }
   </script>
